@@ -160,7 +160,8 @@
   .hero .reassure svg{color:var(--yellow)}
   /* Transparent header over the hero; turns solid once you scroll */
   .site-header{transition:background-color .25s ease,border-color .25s ease,backdrop-filter .25s ease}
-  .site-header.is-top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:rgba(255,255,255,.18)}
+  .site-header.is-top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:transparent}
+  .utility{position:relative;z-index:101;background:transparent}
   .site-header.is-top .brand-name{color:#fff}
   .site-header.is-top .brand-sub{color:rgba(255,255,255,.75)}
   .site-header.is-top .nav-menu a,.site-header.is-top .nav-menu button.nav-top{color:#fff}
@@ -904,7 +905,8 @@
     var header = document.querySelector('.site-header');
     var hero = document.querySelector('.hero');
     if(!header || !hero) return;
-    function setHeight(){ document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); }
+    var utility = document.querySelector('.utility');
+    function setHeight(){ document.documentElement.style.setProperty('--header-h', (header.offsetHeight + (utility ? utility.offsetHeight : 0)) + 'px'); }
     function onScroll(){ header.classList.toggle('is-top', window.scrollY < 40); }
     setHeight(); onScroll();
     window.addEventListener('resize', setHeight);
