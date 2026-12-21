@@ -158,6 +158,18 @@
   .hero .reassure{border-top-color:rgba(255,255,255,.25)}
   .hero .reassure li{color:#fff}
   .hero .reassure svg{color:var(--yellow)}
+  /* Transparent header over the hero; turns solid once you scroll */
+  .site-header{transition:background-color .25s ease,border-color .25s ease,backdrop-filter .25s ease}
+  .site-header.is-top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom-color:rgba(255,255,255,.18)}
+  .site-header.is-top .brand-name{color:#fff}
+  .site-header.is-top .brand-sub{color:rgba(255,255,255,.75)}
+  .site-header.is-top .nav-menu a,.site-header.is-top .nav-menu button.nav-top{color:#fff}
+  .site-header.is-top .nav-menu a:hover,.site-header.is-top .nav-menu button.nav-top:hover{background:rgba(255,255,255,.12);color:#fff}
+  .site-header.is-top .btn-outline{color:#fff;border-color:rgba(255,255,255,.6)}
+  .site-header.is-top .btn-outline:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
+  .site-header.is-top .menu-toggle{border-color:rgba(255,255,255,.5)}
+  .site-header.is-top .menu-toggle svg{color:#fff}
+  .hero{margin-top:calc(-1 * var(--header-h, 66px));padding-top:calc(clamp(3rem,7vw,5.5rem) + var(--header-h, 66px))}
   .btn-ghost-light{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
   .btn-ghost-light:hover{background:#fff;color:var(--navy)}
   .hero h1{margin-bottom:.4em}
@@ -390,7 +402,7 @@
 </div>
 
 <!-- ============ HEADER ============ -->
-<header class="site-header">
+<header class="site-header is-top">
   <div class="container">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="#top" aria-label="Hands Across Baltimore home">
@@ -886,6 +898,18 @@
 <script>
   // Current year
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---- Transparent header over the hero, solid after scrolling ----
+  (function(){
+    var header = document.querySelector('.site-header');
+    var hero = document.querySelector('.hero');
+    if(!header || !hero) return;
+    function setHeight(){ document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); }
+    function onScroll(){ header.classList.toggle('is-top', window.scrollY < 40); }
+    setHeight(); onScroll();
+    window.addEventListener('resize', setHeight);
+    window.addEventListener('scroll', onScroll, {passive:true});
+  })();
 
   // ---- Services dropdown (click + keyboard) ----
   (function(){
